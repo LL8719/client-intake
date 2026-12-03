@@ -144,3 +144,28 @@ async function submitContactModal() {
     alert('Something went wrong. Please call (520) 971-0603 directly.');
   }
 }
+
+/* ── Legal modals (Privacy / Terms / ADA) ── */
+(function () {
+  var lastTrigger = null;
+  function closeAll() {
+    document.querySelectorAll('.legal-modal.open').forEach(function (m) { m.classList.remove('open'); });
+    if (lastTrigger) { lastTrigger.focus(); lastTrigger = null; }
+  }
+  document.querySelectorAll('[data-legal]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var m = document.getElementById(btn.getAttribute('data-legal'));
+      if (!m) return;
+      lastTrigger = btn;
+      m.classList.add('open');
+      var c = m.querySelector('.legal-close');
+      if (c) c.focus();
+    });
+  });
+  document.querySelectorAll('.legal-modal').forEach(function (m) {
+    m.addEventListener('click', function (e) {
+      if (e.target === m || e.target.closest('.legal-close')) closeAll();
+    });
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+})();

@@ -476,3 +476,47 @@
 
 /* ── Mortgage Calculator buttons: hidden on all screen sizes ── */
 .calc-cta-wrap, .calc-cta-mobile { display: none !important; }
+
+/* ── Compliance bar (mirrors application portal footer) ── */
+.compliance-bar {
+  display: flex; align-items: center; gap: 12px;
+  background: #fff; border-top: 1px solid #e2e8f0;
+  padding: 12px 20px;
+  font-family: 'Inter', 'Inter-UI', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #172b4d;
+}
+.compliance-logo { flex-shrink: 0; display: block; }
+.compliance-info { display: flex; flex-direction: column; padding: 3px; min-width: 0; }
+.compliance-org { font-size: 14px; font-weight: 500; line-height: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.compliance-info nav { margin-top: 2px; }
+.compliance-info ul { display: flex; flex-wrap: wrap; align-items: center; list-style: none; margin: 0; padding: 0; }
+.compliance-info li { display: flex; align-items: center; font-size: 12px; line-height: 15px; }
+.compliance-info li:not(:last-child)::after { content: "·"; margin: 0 7px; color: #172b4d; }
+.compliance-info a,
+.compliance-info button {
+  font: inherit; font-size: 12px; line-height: 15px; color: #0c66e4;
+  background: none; border: 0; padding: 0; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 2px;
+}
+.compliance-info a:hover, .compliance-info button:hover { color: #0055cc; }
+
+.legal-modal {
+  display: none; position: fixed; inset: 0; z-index: 10001;
+  background: rgba(9, 30, 66, 0.54);
+  align-items: center; justify-content: center; padding: 20px;
+}
+.legal-modal.open { display: flex; }
+.legal-modal-box {
+  background: #fff; color: #172b4d; border-radius: 4px; width: 100%; max-width: 500px;
+  max-height: 85vh; overflow-y: auto; box-shadow: 0 8px 24px rgba(9, 30, 66, 0.25);
+  font-family: 'Inter', 'Inter-UI', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+.legal-modal-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 20px; border-bottom: 1px solid #e2e8f0; font-size: 14px; font-weight: 600;
+}
+.legal-close { background: none; border: 0; font-size: 22px; line-height: 1; color: #626f86; cursor: pointer; }
+.legal-modal-body { padding: 20px; font-size: 13px; line-height: 1.55; }
+.legal-modal-body p { margin: 0 0 12px; }
+.legal-modal-body p:last-child { margin-bottom: 0; }
+.legal-modal-body a { color: #0c66e4; }
